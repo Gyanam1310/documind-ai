@@ -1,4 +1,4 @@
-import { ChromaClient } from 'chromadb';
+import { CloudClient } from 'chromadb';
 import env from '../config/env.js';
 
 let client = null;
@@ -8,11 +8,11 @@ let client = null;
  */
 function getClient() {
   if (!client) {
-    const url = new URL(env.CHROMA_URL);
-    client = new ChromaClient({
-      ssl: url.protocol === 'https:',
-      host: url.hostname,
-      port: parseInt(url.port, 10) || (url.protocol === 'https:' ? 443 : 8000),
+    client = new CloudClient({
+      host: env.CHROMA_HOST,
+      apiKey: env.CHROMA_API_KEY,
+      tenant: env.CHROMA_TENANT,
+      database: env.CHROMA_DATABASE,
     });
   }
   return client;

@@ -8,7 +8,13 @@ const __dirname = path.dirname(__filename);
 // Load .env from project root (one level above backend/)
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 
-const requiredVars = ['MONGODB_URI', 'JWT_SECRET'];
+const requiredVars = [
+  'MONGODB_URI',
+  'JWT_SECRET',
+  'CHROMA_API_KEY',
+  'CHROMA_TENANT',
+  'CHROMA_DATABASE',
+];
 const providerVars = {
   gemini: ['GEMINI_API_KEY'],
   openai: ['OPENAI_API_KEY'],
@@ -49,7 +55,10 @@ const env = {
   LLM_PROVIDER: process.env.LLM_PROVIDER || 'gemini',
   GEMINI_API_KEY: process.env.GEMINI_API_KEY,
   OPENAI_API_KEY: process.env.OPENAI_API_KEY,
-  CHROMA_URL: process.env.CHROMA_URL || 'http://localhost:8000',
+  CHROMA_HOST: process.env.CHROMA_HOST || 'api.trychroma.com',
+  CHROMA_API_KEY: process.env.CHROMA_API_KEY,
+  CHROMA_TENANT: process.env.CHROMA_TENANT,
+  CHROMA_DATABASE: process.env.CHROMA_DATABASE,
   FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:3000',
 };
 

@@ -11,7 +11,7 @@ async function start() {
     console.log(`\n🚀 DocuMind AI API running on http://localhost:${env.PORT}`);
     console.log(`   Environment: ${env.NODE_ENV}`);
     console.log(`   LLM Provider: ${env.LLM_PROVIDER}`);
-    console.log(`   ChromaDB: ${env.CHROMA_URL}\n`);
+    console.log(`   ChromaDB: Chroma Cloud (${env.CHROMA_HOST} - Database: ${env.CHROMA_DATABASE})\n`);
   });
 }
 
