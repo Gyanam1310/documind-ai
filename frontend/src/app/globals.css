@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/* ─── Typography Setup ────────────────────────────── */
+:root {
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --radius-custom: 6px;
+}
+
+/* ─── Light Mode Tokens (default) ─────────────────── */
+:root {
+  --bg-primary: #FAFAF8;
+  --bg-secondary: #F3F3F0;
+  --bg-surface: #FFFFFF;
+  --color-ink: #1A1D23;
+  --color-accent: #16A34A; /* Darker green */
+  --color-muted: #94A3B8;
+  --color-border: #E4E4E0;
+  --color-card-hover: #F8F8F6;
+  --color-accent-subtle: rgba(22, 163, 74, 0.1);
+  --color-accent-border: rgba(22, 163, 74, 0.25);
+  
+  --shadow-custom: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --transition-theme: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+/* ─── Dark Mode Tokens ────────────────────────────── */
+.dark {
+  --bg-primary: #0F1115;
+  --bg-secondary: #13161C;
+  --bg-surface: #171A21;
+  --color-ink: #E8EAED;
+  --color-accent: #4ADE80; /* Signal green */
+  --color-muted: #64748B;
+  --color-border: #262B35;
+  --color-card-hover: #1E222B;
+  --color-accent-subtle: rgba(74, 222, 128, 0.1);
+  --color-accent-border: rgba(74, 222, 128, 0.25);
+  
+  --shadow-custom: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Base Reset & Defaults ───────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius-custom); /* Apply 6px everywhere by default */
+}
+
+/* Override default rounding for HTML/Body */
+html, body {
+  border-radius: 0 !important;
+  background-color: var(--bg-primary);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  transition: var(--transition-theme);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ─── Typography Classes ──────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-custom {
+  font-family: var(--font-mono);
+}
+
+/* ─── Theme Transition Base ───────────────────────── */
+.theme-transition {
+  transition: var(--transition-theme);
+}
+
+/* ─── Custom UI Elements ──────────────────────────── */
+.glass {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--color-border);
+  transition: var(--transition-theme);
+}
+
+.custom-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-custom);
+  transition: var(--transition-theme), transform 150ms ease, border-color 150ms ease;
+}
+
+.custom-card:hover {
+  border-color: var(--color-accent);
+}
+
+/* Custom buttons - 6px radius, no pills, green accent */
+.btn-primary-custom {
+  background: var(--color-accent);
+  color: var(--bg-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: opacity 150ms ease, transform 100ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary-custom:hover {
+  opacity: 0.9;
+}
+
+.btn-primary-custom:active {
+  transform: scale(0.98);
+}
+
+.btn-primary-custom:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary-custom {
+  background: transparent;
+  color: var(--color-ink);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: var(--transition-theme), background-color 150ms ease, transform 100ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-secondary-custom:hover {
+  background: var(--bg-secondary);
+}
+
+.btn-secondary-custom:active {
+  transform: scale(0.98);
+}
+
+.btn-danger-custom {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.btn-danger-custom:hover {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+/* Inputs - 6px radius */
+.input-custom {
+  background: var(--bg-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  outline: none;
+  font-family: var(--font-body);
+  transition: var(--transition-theme), border-color 150ms ease;
+}
+
+.input-custom:focus {
+  border-color: var(--color-accent);
+}
+
+.input-custom::placeholder {
+  color: var(--color-muted);
+}
+
+/* Badges */
+.badge-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+}
+
+.badge-custom-success {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent);
+  border-color: var(--color-accent-border);
+}
+
+.badge-custom-warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.badge-custom-error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+/* ─── Markdown Styles ──────────────────────────────── */
+.markdown-custom h1,
+.markdown-custom h2,
+.markdown-custom h3 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.markdown-custom p {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.markdown-custom code {
+  background: var(--bg-secondary);
+  color: var(--color-accent);
+  padding: 0.125rem 0.375rem;
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+}
+
+.markdown-custom pre {
+  background: var(--bg-secondary);
+  border: 1px solid var(--color-border);
+  padding: 0.875rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.markdown-custom pre code {
+  background: transparent;
+  padding: 0;
+  color: var(--color-ink);
+}
+
+.markdown-custom ul,
+.markdown-custom ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.markdown-custom li {
+  margin-bottom: 0.25rem;
+  line-height: 1.5;
+}
+
+.markdown-custom blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 0.875rem;
+  color: var(--color-muted);
+  margin: 0.75rem 0;
+}
